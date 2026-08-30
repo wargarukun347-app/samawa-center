@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Samawa Center and Consultant Logo</title>
+  <desc id="desc">Logo Samawa with gold circle, crescent, tree, doves, and green wordmark.</desc>
+  <rect width="512" height="512" fill="#fff"/>
+  <circle cx="256" cy="205" r="120" fill="none" stroke="#d5a23a" stroke-width="8"/>
+  <circle cx="256" cy="205" r="105" fill="none" stroke="#d5a23a" stroke-width="4"/>
+  <path d="M244 93a31 31 0 1 0 29 43 38 38 0 1 1-29-43z" fill="#d5a23a"/>
+  <path d="M287 111l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#e9bd54"/>
+  <path d="M256 175v98" stroke="#178a45" stroke-width="18" stroke-linecap="round"/>
+  <path d="M256 210c-28-36-65-42-88-24M256 210c28-36 65-42 88-24M256 235c-34-15-65-10-87 12M256 235c34-15 65-10 87 12" fill="none" stroke="#178a45" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#27a852">
+    <ellipse cx="175" cy="181" rx="8" ry="11" transform="rotate(-35 175 181)"/>
+    <ellipse cx="202" cy="171" rx="8" ry="11" transform="rotate(-20 202 171)"/>
+    <ellipse cx="231" cy="178" rx="8" ry="11" transform="rotate(20 231 178)"/>
+    <ellipse cx="284" cy="178" rx="8" ry="11" transform="rotate(-20 284 178)"/>
+    <ellipse cx="313" cy="171" rx="8" ry="11" transform="rotate(20 313 171)"/>
+    <ellipse cx="339" cy="181" rx="8" ry="11" transform="rotate(35 339 181)"/>
+    <ellipse cx="189" cy="225" rx="8" ry="11" transform="rotate(-55 189 225)"/>
+    <ellipse cx="325" cy="225" rx="8" ry="11" transform="rotate(55 325 225)"/>
+  </g>
+  <g fill="#d5a23a">
+    <path d="M211 202c-10-11-25 3-11 16l11 10 11-10c14-13-1-27-11-16z"/>
+    <path d="M302 202c-10-11-25 3-11 16l11 10 11-10c14-13-1-27-11-16z"/>
+    <path d="M256 194c-9-10-22 3-10 14l10 9 10-9c12-11-1-24-10-14z"/>
+  </g>
+  <path d="M220 292c-25-6-43-23-54-50 27 7 47 21 63 44-22-5-38 4-53 22 22 2 37-3 44-16z" fill="#159447"/>
+  <path d="M292 292c25-6 43-23 54-50-27 7-47 21-63 44 22-5 38 4 53 22-22 2-37-3-44-16z" fill="#159447"/>
+  <text x="256" y="395" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="58" fill="#178a45">Samawa</text>
+  <line x1="142" y1="408" x2="370" y2="408" stroke="#d5a23a" stroke-width="2"/>
+  <text x="256" y="436" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" fill="#d5a23a">CENTER AND CONSULTANT</text>
+</svg>
