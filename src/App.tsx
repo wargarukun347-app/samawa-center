@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { supabase } from "./lib/supabase";
+import EbookView from "./components/EbookView";
 
 type Profile = {
   id: string;
@@ -8,6 +9,8 @@ type Profile = {
   full_name: string | null;
   role: "admin" | "user";
 };
+
+type Menu = "home" | "ebook";
 
 function App() {
   const [email, setEmail] = useState("");
@@ -18,6 +21,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [loginLoading, setLoginLoading] = useState(false);
   const [error, setError] = useState("");
+  const [activeMenu, setActiveMenu] = useState<Menu>("home");
 
   useEffect(() => {
     checkUser();
@@ -80,6 +84,7 @@ function App() {
   async function handleLogout() {
     await supabase.auth.signOut();
     setProfile(null);
+    setActiveMenu("home");
   }
 
   if (loading) {
@@ -100,7 +105,6 @@ function App() {
     return (
       <div className="login-page">
         <div className="login-card">
-
           <div className="logo-area">
             <div className="logo-placeholder">SC</div>
             <h1>SAMAWA CENTER</h1>
@@ -108,12 +112,7 @@ function App() {
           </div>
 
           <form onSubmit={handleLogin}>
-
-            {error && (
-              <div className="error-message">
-                {error}
-              </div>
-            )}
+            {error && <div className="error-message">{error}</div>}
 
             <div className="form-group">
               <label>Email</label>
@@ -148,9 +147,7 @@ function App() {
                 <button
                   type="button"
                   className="show-password"
-                  onClick={() =>
-                    setShowPassword(!showPassword)
-                  }
+                  onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? "🙈" : "👁️"}
                 </button>
@@ -164,14 +161,36 @@ function App() {
             >
               {loginLoading ? "⏳ MEMPROSES..." : "🔐 MASUK"}
             </button>
-
           </form>
 
           <div className="login-footer">
             <p>© 2026 SAMAWA CENTER</p>
           </div>
-
         </div>
+      </div>
+    );
+  }
+
+  if (activeMenu === "ebook") {
+    return (
+      <div className="dashboard-page">
+        <header className="dashboard-header">
+          <div>
+            <h1>📚 SAMAWA CENTER</h1>
+            <p>Koleksi Ebook</p>
+          </div>
+
+          <button
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            🚪 Keluar
+          </button>
+        </header>
+
+        <main className="dashboard-content">
+          <EbookView onBack={() => setActiveMenu("home")} />
+        </main>
       </div>
     );
   }
@@ -179,7 +198,6 @@ function App() {
   if (profile.role === "admin") {
     return (
       <div className="dashboard-page">
-
         <header className="dashboard-header">
           <div>
             <h1>⚙️ SAMAWA CENTER</h1>
@@ -195,7 +213,6 @@ function App() {
         </header>
 
         <main className="dashboard-content">
-
           <div className="welcome-card">
             <h2>Selamat Datang, Admin 👋</h2>
 
@@ -208,33 +225,46 @@ function App() {
           </div>
 
           <div className="menu-grid">
-
             <div className="menu-card">
-              👥
+              <div className="menu-icon">👥</div>
               <h3>Data User</h3>
               <p>Kelola pengguna.</p>
             </div>
 
             <div className="menu-card">
-              📝
+              <div className="menu-icon">📝</div>
               <h3>Konten</h3>
               <p>Kelola konten website.</p>
             </div>
 
+            <div
+              className="menu-card clickable"
+              onClick={() => setActiveMenu("ebook")}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  setActiveMenu("ebook");
+                }
+              }}
+            >
+              <div className="menu-icon">📚</div>
+              <h3>Ebook</h3>
+              <p>Lihat koleksi ebook.</p>
+            </div>
+
             <div className="menu-card">
-              📊
+              <div className="menu-icon">📊</div>
               <h3>Laporan</h3>
               <p>Lihat laporan sistem.</p>
             </div>
 
             <div className="menu-card">
-              ⚙️
+              <div className="menu-icon">⚙️</div>
               <h3>Pengaturan</h3>
               <p>Pengaturan aplikasi.</p>
             </div>
-
           </div>
-
         </main>
       </div>
     );
@@ -242,7 +272,6 @@ function App() {
 
   return (
     <div className="dashboard-page">
-
       <header className="dashboard-header">
         <div>
           <h1>🏠 SAMAWA CENTER</h1>
@@ -258,39 +287,49 @@ function App() {
       </header>
 
       <main className="dashboard-content">
-
         <div className="welcome-card">
           <h2>Selamat Datang 👋</h2>
 
-          <p>
-            Selamat datang di SAMAWA CENTER.
-          </p>
+          <p>Selamat datang di SAMAWA CENTER.</p>
 
           <strong>{profile.email}</strong>
         </div>
 
         <div className="menu-grid">
-
           <div className="menu-card">
-            🏠
+            <div className="menu-icon">🏠</div>
             <h3>Beranda</h3>
             <p>Halaman utama.</p>
           </div>
 
           <div className="menu-card">
-            📢
+            <div className="menu-icon">📢</div>
             <h3>Informasi</h3>
             <p>Informasi terbaru.</p>
           </div>
 
+          <div
+            className="menu-card clickable"
+            onClick={() => setActiveMenu("ebook")}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                setActiveMenu("ebook");
+              }
+            }}
+          >
+            <div className="menu-icon">📚</div>
+            <h3>Ebook</h3>
+            <p>Baca koleksi ebook SAMAWA.</p>
+          </div>
+
           <div className="menu-card">
-            👤
+            <div className="menu-icon">👤</div>
             <h3>Profil</h3>
             <p>Data profil Anda.</p>
           </div>
-
         </div>
-
       </main>
     </div>
   );

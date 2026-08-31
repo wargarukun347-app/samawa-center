@@ -265,3 +265,182 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+.menu-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.menu-card.clickable {
+  cursor: pointer;
+}
+
+.menu-card.clickable:focus {
+  outline: 2px solid #e94560;
+  outline-offset: 3px;
+}
+
+.ebook-page {
+  width: 100%;
+}
+
+.ebook-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.ebook-header h2 {
+  margin: 0 0 7px;
+}
+
+.ebook-header p {
+  margin: 0;
+  color: #aaa;
+}
+
+.back-button,
+.retry-button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  background: #0f3460;
+  color: #fff;
+  cursor: pointer;
+}
+
+.back-button:hover,
+.retry-button:hover {
+  opacity: 0.85;
+}
+
+.ebook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ebook-card {
+  overflow: hidden;
+  background: #16213e;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.ebook-cover {
+  height: 260px;
+  background: #0f3460;
+  overflow: hidden;
+}
+
+.ebook-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ebook-cover-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #aaa;
+}
+
+.ebook-cover-placeholder span {
+  font-size: 55px;
+}
+
+.ebook-card-body {
+  padding: 20px;
+}
+
+.ebook-card-body h3 {
+  margin: 0 0 10px;
+}
+
+.ebook-author {
+  color: #e94560;
+  margin: 0 0 10px;
+}
+
+.ebook-description {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.ebook-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ebook-read-button,
+.ebook-download-button {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 11px 10px;
+  font-weight: bold;
+}
+
+.ebook-read-button {
+  background: #e94560;
+  color: #fff;
+}
+
+.ebook-download-button {
+  background: #0f3460;
+  color: #fff;
+}
+
+.ebook-state {
+  text-align: center;
+  background: #16213e;
+  border-radius: 15px;
+  padding: 45px 25px;
+}
+
+.ebook-state-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.ebook-state p {
+  color: #aaa;
+}
+
+.ebook-error {
+  color: #ff6b6b;
+}
+
+@media (max-width: 850px) {
+  .ebook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ebook-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ebook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ebook-cover {
+    height: 300px;
+  }
+
+  .ebook-actions {
+    flex-direction: column;
+  }
+}
